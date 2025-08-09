@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+    <head>
+        <meta charset="UTF-8">
+        <title>Dashboard</title>
+        <link rel="stylesheet" href="./css/styles.css">
+    </head>
+    <body>
+        <header>
+            <div class="header-left">
+                <img src="imagenes/casa.png" alt="Logo" id="menuToggle" style="cursor: pointer;">
+            </div>
+            <h1>Sistema de Asesorías (Usuario)</h1>
+            <nav id="menu" class="menu-desplegable oculto">
+                <ul>
+
+                    <li><a href="index.jsp">Salir</a></li>
+                </ul>
+            </nav>
+        </header>
+
+        <div class="container">
+
+            <div class="contenedor-seleccion">
+                <h2>ASESORÍAS AGENDADAS</h2>
+                <p class="subtitulo">Listado de tus asesorías</p>
+                                <style>
+                    .tabla-asesorias {
+                        width: 100%;
+                        border-collapse: collapse;
+                        font-family: Arial, sans-serif;
+                        font-size: 14px;
+                        background-color: #fff;
+                        border-radius: 8px;
+                        overflow: hidden;
+                        box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+                    }
+
+                    .tabla-asesorias thead {
+                        background-color: #2c3e50;
+                        color: white;
+                        text-align: left;
+                    }
+
+                    .tabla-asesorias th,
+                    .tabla-asesorias td {
+                        padding: 12px 15px;
+                        border-bottom: 1px solid #ddd;
+                    }
+
+                    .tabla-asesorias tbody tr:nth-child(even) {
+                        background-color: #f9f9f9;
+                    }
+
+                    .tabla-asesorias tbody tr:hover {
+                        background-color: #f1f1f1;
+                    }
+
+                    .tabla-asesorias td {
+                        color: #333;
+                    }
+                </style>
+
+                <table border="1">
+                    <thead>
+                        <tr>
+                            <th>Estudiante</th>
+                            <th>ID Asesoría</th>
+                            <th>Fecha</th>
+                            <th>Hora Inicio</th>
+                            <th>Hora Fin</th>
+                            <th>Profesor</th>
+                            <th>Estado</th>
+                            <th>Comentario</th>
+                            <th>Valoración</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr th:each="agenda : ${agendas}">
+                            <td th:text="${agenda.nombreEstudiante}"></td>
+                            <td th:text="${agenda.idAsesoria}"></td>
+                            <td th:text="${agenda.fecha}"></td>
+                            <td th:text="${agenda.horaInicio}"></td>
+                            <td th:text="${agenda.horaFin}"></td>
+                            <td th:text="${agenda.nombreProfesor}"></td>
+                            <td th:text="${agenda.estado}"></td>
+                            <td th:text="${agenda.comentario}"></td>
+                            <td th:text="${agenda.valoracion}"></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div> 
+        </div>
+                <footer>
+            AGENDAMIENTO DE ASESORÍAS VIRTUALES
+        </footer>
+        <a href="logout.jsp">Cerrar sesión</a>
+        <script src="./js/SeleccinarHorariosDisponibles.js"></script>
+    </body>
+</html>
